@@ -21,6 +21,7 @@ import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import FabGlobal from "../../components/fabGlobal";
+import * as SecureStore from "expo-secure-store";
 
 import api from "../../src/service/api";
 import Colors from "../../constants/Colors";
@@ -39,6 +40,7 @@ const ENDPOINTS = {
 };
 
 const THEME_STORAGE_KEY = "ajudavc_theme";
+const REMEMBER_DATA_KEY = "ajudavc_remember_data";
 
 const USER_CACHE_KEYS = [
   "userData",
@@ -101,6 +103,21 @@ const isValidEmail = (value) =>
 // Preserva tema
 // ---------------------------------------------------------------------------
 const clearSession = async () => {
+  try {
+    await SecureStore.deleteItemAsync(REMEMBER_DATA_KEY);
+  } catch (error) {
+    console.error("Erro ao limpar dados de lembrar login:", error);
+  }
+
+  try {
+    const { GoogleSignin } = await import(
+      "@react-native-google-signin/google-signin"
+    );
+    await GoogleSignin.signOut();
+  } catch {
+    // Ignora caso não tenha sessão ativa no Google Sign-In
+  }
+
   try {
     const allKeys = await AsyncStorage.getAllKeys();
 

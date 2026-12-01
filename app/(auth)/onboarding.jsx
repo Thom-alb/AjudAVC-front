@@ -9,37 +9,37 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as SecureStore from "expo-secure-store";
 import { useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import createStyles from "../../Estilo/onboarding";
 import { useTheme } from "../../contexts/ThemeContext";
-import { Ionicons } from "@expo/vector-icons";
 
 const ONBOARDING_KEY = "ajudavc_onboarding_seen";
 
 const SLIDES = [
   {
     id: "1",
-    badge: <Ionicons name="people" size={50} />,
+    iconName: "people",
     title: "Rede de apoio em ordem",
     description:
       "Reúna familiares e cuidadores em um grupo para dividir responsabilidades sem sobrecarregar ninguém.",
   },
   {
     id: "2",
-    badge: <Ionicons name="calendar" size={50} />,
+    iconName: "calendar",
     title: "Rotina e cuidados claros",
     description:
       "Acompanhe medicamentos, horários e tarefas diárias do paciente em um só lugar.",
   },
   {
     id: "3",
-    badge: <Ionicons name="bar-chart" size={50} />,
+    iconName: "bar-chart",
     title: "Evolução pós-AVC",
     description:
       "Registre o progresso e mantenha informações essenciais sempre acessíveis para o cuidado contínuo.",
   },
   {
     id: "4",
-    badge: <Ionicons name="checkmark" size={50} />,
+    iconName: "checkmark",
     title: "Pronto para começar",
     description:
       "Entre na sua conta ou crie um grupo de apoio para iniciar o acompanhamento.",
@@ -63,7 +63,8 @@ export default function Onboarding() {
     } catch (error) {
       console.error("Erro ao salvar estado do onboarding:", error);
     }
-    router.replace("/");
+    // Use "/?fromOnboarding=true" enquanto FORCE_ONBOARDING_DEV estiver ativo
+    router.replace("/?fromOnboarding=true");
   };
 
   const handleNext = () => {
@@ -89,7 +90,7 @@ export default function Onboarding() {
     <View style={[styles.slide, { width }]}>
       <View style={styles.card}>
         <View style={styles.badgeCircle}>
-          <Text style={styles.badgeText}>{item.badge}</Text>
+          <Ionicons name={item.iconName} size={48} color={colors.primary} />
         </View>
         <Text style={styles.title}>{item.title}</Text>
         <Text style={styles.description}>{item.description}</Text>
@@ -100,17 +101,14 @@ export default function Onboarding() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        {!isLastSlide ? (
-          <TouchableOpacity
-            style={styles.skipButton}
-            onPress={finishOnboarding}
-            hitSlop={12}
-          >
-            <Text style={styles.skipText}>Pular</Text>
-          </TouchableOpacity>
-        ) : (
-          <View />
-        )}
+        <TouchableOpacity
+          style={[styles.skipButton, isLastSlide && { opacity: 0 }]}
+          onPress={finishOnboarding}
+          disabled={isLastSlide}
+          hitSlop={12}
+        >
+          <Text style={styles.skipText}>Pular</Text>
+        </TouchableOpacity>
       </View>
 
       <FlatList
@@ -118,6 +116,11 @@ export default function Onboarding() {
         data={SLIDES}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
+        getItemLayout={(_, index) => ({
+          length: width,
+          offset: width * index,
+          index,
+        })}
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}

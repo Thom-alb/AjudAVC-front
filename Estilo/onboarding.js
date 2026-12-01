@@ -34,12 +34,15 @@ const createStyles = (colors) => {
     },
     card: {
       width: "100%",
+      minHeight: 280,
+      height: 300,
       backgroundColor: colors.card,
       borderWidth: 1,
       borderColor: colors.border,
       borderRadius: 24,
       paddingVertical: 32,
       paddingHorizontal: 24,
+      justifyContent: "center",
       alignItems: "center",
     },
     badgeCircle: {
