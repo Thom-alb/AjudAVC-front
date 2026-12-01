@@ -17,6 +17,8 @@ import { API_URL } from "@/src/service/api";
 import SugestoesPerguntas from "@/components/SugestoesPerguntas";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "@expo/vector-icons";   
+import { SafeAreaView } from "react-native-safe-area-context";
+
 type Mensagem = {
   id: string;
   tipo: "user" | "assistant";
@@ -142,7 +144,7 @@ export default function Chat() {
   const desabilitado = ocupado || !prompt.trim();
 
   return (
-    <View style={styles.safeArea} edges={["top", "bottom", "left", "right"]}>
+    <SafeAreaView style={styles.safeArea} edges={["top", "bottom", "left", "right"]}>
       <KeyboardAvoidingView
         style={styles.layout}
         behavior="padding"
@@ -225,7 +227,7 @@ export default function Chat() {
           </View>
         </View>
       </KeyboardAvoidingView>
-    </View>
+    </SafeAreaView>
   );
 }
 

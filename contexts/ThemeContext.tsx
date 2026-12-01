@@ -2,10 +2,17 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Colors from "../constants/Colors";
 
-const ThemeContext = createContext(null);
+type ThemeContextType = {
+  isDarkMode: boolean;
+  toggleTheme: () => void;
+  colors: typeof Colors.dark;
+  ready: boolean;
+};
+
+const ThemeContext = createContext<ThemeContextType | null>(null);
 const THEME_STORAGE_KEY = "ajudavc_theme";
 
-export function ThemeProvider({ children }) {
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -33,7 +40,7 @@ export function ThemeProvider({ children }) {
     );
   }, [isDarkMode, ready]);
 
-  const value = useMemo(() => ({
+  const value = useMemo<ThemeContextType>(() => ({
     isDarkMode,
     toggleTheme,
     colors: isDarkMode ? Colors.dark : Colors.light,
@@ -43,10 +50,10 @@ export function ThemeProvider({ children }) {
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
-export function useTheme() {
+export function useTheme(): ThemeContextType {
   const context = useContext(ThemeContext);
   if (!context) {
     throw new Error("useTheme deve ser usado dentro de ThemeProvider.");
   }
   return context;
-}
+}   
