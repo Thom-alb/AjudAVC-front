@@ -14,9 +14,7 @@ const localIp = hostUri ? hostUri : '10.0.2.2';
 //const API_URL = `http://${localIp}:8055`;
 
 // Produção (Render)
-// export const API_URL = 'http://192.168.1.2:8055';
 export const API_URL = 'https://vw6c70gr-8055.brs.devtunnels.ms';
-
 // -------------------------------------------------------------
 
 console.log(`[API Config] Conectando em: ${API_URL}`);

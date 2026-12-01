@@ -9,12 +9,12 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import Markdown from "react-native-markdown-display";
 import { fetch } from "expo/fetch";
 import * as Crypto from "expo-crypto";
 import { useTheme } from "@/contexts/ThemeContext";
 import { API_URL } from "@/src/service/api";
+import SugestoesPerguntas from "@/components/SugestoesPerguntas";
 
 type Mensagem = {
   id: string;
@@ -147,6 +147,12 @@ export default function Chat() {
           data={mensagens}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.historico}
+
+          ListEmptyComponent={
+            <SugestoesPerguntas
+              onSelecionar={(pergunta) => setPrompt(pergunta)}
+            />
+          }
           keyboardShouldPersistTaps="handled"
           onScroll={({ nativeEvent }) => {
             const { contentSize, contentOffset, layoutMeasurement } = nativeEvent;
