@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -15,7 +15,7 @@ import * as Crypto from "expo-crypto";
 import { useTheme } from "@/contexts/ThemeContext";
 import { API_URL } from "@/src/service/api";
 import SugestoesPerguntas from "@/components/SugestoesPerguntas";
-import { Ionicons } from "@expo/vector-icons";   
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 type Mensagem = {
   id: string;
@@ -69,8 +69,13 @@ export default function Chat() {
       if (!apiUrl) throw new Error("Configure EXPO_PUBLIC_API_URL no .env.");
 
       const params = new URLSearchParams({ prompt: pergunta, conversationId });
+      const token = await AsyncStorage.getItem("authToken");
+
       const response = await fetch(`${apiUrl}/ai?${params.toString()}`, {
         signal: controller.signal,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       });
 
       if (!response.ok) throw new Error(`A API retornou HTTP ${response.status}.`);
@@ -151,7 +156,7 @@ export default function Chat() {
 
           ListEmptyComponent={
             <SugestoesPerguntas
-              onSelecionar={(pergunta) => {setPrompt(pergunta); enviarPrompt()}}
+              onSelecionar={(pergunta) => { setPrompt(pergunta); enviarPrompt() }}
             />
           }
           keyboardShouldPersistTaps="handled"
@@ -215,7 +220,7 @@ export default function Chat() {
                 (pressed || desabilitado) && styles.botaoAtenuado,
               ]}
             >
-              <Ionicons name="chevron-up" size={24} color={colors.onPrimary} />
+              <Text style={styles.icone}>↑</Text>
             </Pressable>
           </View>
         </View>
