@@ -14,6 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 import api from '../../src/service/api';
 import createEstilos from '../../Estilo/rotina';
 import { useTheme } from '../../contexts/ThemeContext';
+import FabGlobal from "../../components/fabGlobal";
 
 const DAYS_SHORT = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 const DAYS_OF_WEEK = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
@@ -399,6 +400,7 @@ export default function RotinaScreen() {
           }}
         />
       )}
+      <FabGlobal />
     </SafeAreaView>
   );
 }

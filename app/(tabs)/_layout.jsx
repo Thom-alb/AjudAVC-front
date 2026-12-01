@@ -3,7 +3,6 @@ import { View } from "react-native";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import FabGlobal from "../../components/fabGlobal";
 import { useTheme } from "../../contexts/ThemeContext";
 
 export default function TabsLayout() {
@@ -65,8 +64,14 @@ export default function TabsLayout() {
             tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} />,
           }}
         />
+        <Tabs.Screen
+          name="chat"
+          options={{
+            title: "Chat",
+            tabBarIcon: ({ color, size }) => <Ionicons name="chatbox" size={size} color={color} />,
+          }}
+        />
       </Tabs>
-      <FabGlobal />
     </View>
   );
 }

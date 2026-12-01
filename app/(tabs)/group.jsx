@@ -24,6 +24,7 @@ import api from "../../src/service/api";
 import createEstilos from "../../Estilo/group";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTheme } from "../../contexts/ThemeContext";
+import FabGlobal from "../../components/fabGlobal";
 
 const DISEASE_OPTIONS = [
   { key: "HIPERTENSAO", label: "Hipertensão" },
@@ -545,7 +546,7 @@ export default function GroupScreen() {
               Alert.alert(
                 "Erro",
                 error.response?.data?.message ||
-                  "Não foi possível transferir a liderança.",
+                "Não foi possível transferir a liderança.",
               );
             }
           },
@@ -608,7 +609,7 @@ export default function GroupScreen() {
       Alert.alert(
         "Erro",
         error.response?.data?.message ||
-          "Não foi possível atualizar as permissões.",
+        "Não foi possível atualizar as permissões.",
       );
     } finally {
       setPermissionsSaving(false);
@@ -627,7 +628,7 @@ export default function GroupScreen() {
       Alert.alert(
         "Erro",
         error.response?.data?.message ||
-          "Não foi possível alterar a função do integrante.",
+        "Não foi possível alterar a função do integrante.",
       );
     }
   };
@@ -653,7 +654,7 @@ export default function GroupScreen() {
               Alert.alert(
                 "Erro",
                 error.response?.data?.message ||
-                  "Não foi possível remover o integrante.",
+                "Não foi possível remover o integrante.",
               );
             }
           },
@@ -779,7 +780,7 @@ export default function GroupScreen() {
                 </Text>
                 <Text style={Estilos.patientDetails}>
                   {patient?.birthDate &&
-                  calculateAge(patient.birthDate) !== null
+                    calculateAge(patient.birthDate) !== null
                     ? `${calculateAge(patient.birthDate)} anos`
                     : patient?.age
                       ? `${patient.age} anos`
@@ -1560,6 +1561,8 @@ export default function GroupScreen() {
           </TouchableOpacity>
         </TouchableOpacity>
       </Modal>
+
+      <FabGlobal />
     </SafeAreaView>
   );
 }

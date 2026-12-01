@@ -20,6 +20,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
+import FabGlobal from "../../components/fabGlobal";
 
 import api from "../../src/service/api";
 import Colors from "../../constants/Colors";
@@ -1032,6 +1033,8 @@ export default function PerfilScreen() {
           </Text>
         </TouchableOpacity>
       </FormModal>
+      
+      <FabGlobal />
     </SafeAreaView>
   );
 }

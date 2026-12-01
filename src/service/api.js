@@ -14,7 +14,7 @@ const localIp = hostUri ? hostUri : '10.0.2.2';
 //const API_URL = `http://${localIp}:8055`;
 
 // Produção (Render)
-const API_URL = 'https://ajudavc-api.onrender.com';
+export const API_URL = 'http://192.168.1.2:8055';
 // -------------------------------------------------------------
 
 console.log(`[API Config] Conectando em: ${API_URL}`);
@@ -22,7 +22,6 @@ console.log(`[API Config] Conectando em: ${API_URL}`);
 const api = axios.create({
   baseURL: API_URL,
   // Timeout estendido para 60 segundos por conta do plano gratuito do Render que entra em hibernação
-  timeout: API_URL.includes('onrender.com') ? 60000 : 10000,
   headers: {
     'Content-Type': 'application/json',
   },

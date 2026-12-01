@@ -15,6 +15,7 @@ import api from "../../src/service/api";
 import createEstilos from "../../Estilo/progresso";
 import { useTheme } from "../../contexts/ThemeContext";
 
+import FabGlobal from "../../components/fabGlobal";
 const MOODS = [
   { id: "ANIMO", label: "Ânimo", icon: "flame-outline" },
   { id: "FELIZ", label: "Feliz", icon: "happy-outline" },
@@ -424,7 +425,7 @@ export default function ProgressoScreen() {
                       style={[
                         Estilos.monthChipText,
                         selectedMonth === m.value &&
-                          Estilos.monthChipTextActive,
+                        Estilos.monthChipTextActive,
                       ]}
                     >
                       {m.label}
@@ -592,6 +593,8 @@ export default function ProgressoScreen() {
             )}
           </View>
         )}
+
+        <FabGlobal />
       </ScrollView>
 
       {/* --- MODAIS DO DOUBLE-CHECK --- */}
