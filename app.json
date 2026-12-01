@@ -45,6 +45,14 @@
       "expo-secure-store",
       "expo-web-browser",
       [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#244E70",
+          "image": "./assets/images/SplashLogo.png",
+          "imageWidth": 200
+        }
+      ],
+      [
         "@react-native-google-signin/google-signin",
         {
           "iosUrlScheme": "com.googleusercontent.apps.818045939260-fim8it3jajsogffhlmpejkbvatsrc2b0"
