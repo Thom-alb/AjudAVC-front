@@ -16,7 +16,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { API_URL } from "@/src/service/api";
 import SugestoesPerguntas from "@/components/SugestoesPerguntas";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
+import { Ionicons } from "@expo/vector-icons";   
 type Mensagem = {
   id: string;
   tipo: "user" | "assistant";
@@ -220,7 +220,7 @@ export default function Chat() {
                 (pressed || desabilitado) && styles.botaoAtenuado,
               ]}
             >
-              <Text style={styles.icone}>↑</Text>
+              <Ionicons name="chevron-up" size={24} color={colors.onPrimary} />
             </Pressable>
           </View>
         </View>
