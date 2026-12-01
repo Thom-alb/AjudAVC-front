@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -15,6 +15,7 @@ import * as Crypto from "expo-crypto";
 import { useTheme } from "@/contexts/ThemeContext";
 import { API_URL } from "@/src/service/api";
 import SugestoesPerguntas from "@/components/SugestoesPerguntas";
+import { Ionicons } from "@expo/vector-icons";   
 
 type Mensagem = {
   id: string;
@@ -214,7 +215,7 @@ export default function Chat() {
                 (pressed || desabilitado) && styles.botaoAtenuado,
               ]}
             >
-              <Text style={styles.icone}>↑</Text>
+              <Ionicons name="chevron-up" size={24} color={colors.onPrimary} />
             </Pressable>
           </View>
         </View>
