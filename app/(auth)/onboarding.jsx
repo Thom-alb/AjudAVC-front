@@ -11,34 +11,35 @@ import * as SecureStore from "expo-secure-store";
 import { useRouter } from "expo-router";
 import createStyles from "../../Estilo/onboarding";
 import { useTheme } from "../../contexts/ThemeContext";
+import { Ionicons } from "@expo/vector-icons";
 
 const ONBOARDING_KEY = "ajudavc_onboarding_seen";
 
 const SLIDES = [
   {
     id: "1",
-    badge: "01",
+    badge: <Ionicons name="people" size={50} />,
     title: "Rede de apoio em ordem",
     description:
       "Reúna familiares e cuidadores em um grupo para dividir responsabilidades sem sobrecarregar ninguém.",
   },
   {
     id: "2",
-    badge: "02",
+    badge: <Ionicons name="calendar" size={50} />,
     title: "Rotina e cuidados claros",
     description:
       "Acompanhe medicamentos, horários e tarefas diárias do paciente em um só lugar.",
   },
   {
     id: "3",
-    badge: "03",
+    badge: <Ionicons name="bar-chart" size={50} />,
     title: "Evolução pós-AVC",
     description:
       "Registre o progresso e mantenha informações essenciais sempre acessíveis para o cuidado contínuo.",
   },
   {
     id: "4",
-    badge: "04",
+    badge: <Ionicons name="checkmark" size={50} />,
     title: "Pronto para começar",
     description:
       "Entre na sua conta ou crie um grupo de apoio para iniciar o acompanhamento.",

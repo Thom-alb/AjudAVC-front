@@ -26,6 +26,7 @@ export default function WelcomeScreen() {
 
     const checkFirstAccess = async () => {
       try {
+        
         const seen = await SecureStore.getItemAsync(ONBOARDING_KEY);
         if (!active) return;
 

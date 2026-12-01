@@ -150,7 +150,7 @@ export default function Chat() {
 
           ListEmptyComponent={
             <SugestoesPerguntas
-              onSelecionar={(pergunta) => setPrompt(pergunta)}
+              onSelecionar={(pergunta) => {setPrompt(pergunta); enviarPrompt()}}
             />
           }
           keyboardShouldPersistTaps="handled"
